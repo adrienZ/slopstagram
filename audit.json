@@ -85,26 +85,6 @@
         "isSemVerMajor": true
       }
     },
-    "@ts-morph/common": {
-      "name": "@ts-morph/common",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "minimatch"
-      ],
-      "effects": [
-        "ts-morph"
-      ],
-      "range": "0.19.0 - 0.29.0",
-      "nodes": [
-        "node_modules/@ts-morph/common"
-      ],
-      "fixAvailable": {
-        "name": "shadcn",
-        "version": "1.0.0",
-        "isSemVerMajor": true
-      }
-    },
     "evalite": {
       "name": "evalite",
       "severity": "moderate",
@@ -218,7 +198,6 @@
         }
       ],
       "effects": [
-        "@ts-morph/common",
         "glob"
       ],
       "range": "7.0.0 - 11.0.0",
@@ -230,62 +209,24 @@
         "version": "0.10.1",
         "isSemVerMajor": true
       }
-    },
-    "shadcn": {
-      "name": "shadcn",
-      "severity": "moderate",
-      "isDirect": true,
-      "via": [
-        "ts-morph"
-      ],
-      "effects": [],
-      "range": "<=0.0.0-rc-20261007105214 || >=2.0.0",
-      "nodes": [
-        "node_modules/shadcn"
-      ],
-      "fixAvailable": {
-        "name": "shadcn",
-        "version": "1.0.0",
-        "isSemVerMajor": true
-      }
-    },
-    "ts-morph": {
-      "name": "ts-morph",
-      "severity": "moderate",
-      "isDirect": false,
-      "via": [
-        "@ts-morph/common"
-      ],
-      "effects": [
-        "shadcn"
-      ],
-      "range": "18.0.0 - 27.0.2",
-      "nodes": [
-        "node_modules/ts-morph"
-      ],
-      "fixAvailable": {
-        "name": "shadcn",
-        "version": "1.0.0",
-        "isSemVerMajor": true
-      }
     }
   },
   "metadata": {
     "vulnerabilities": {
       "info": 0,
       "low": 0,
-      "moderate": 7,
+      "moderate": 4,
       "high": 1,
       "critical": 0,
-      "total": 8
+      "total": 5
     },
     "dependencies": {
-      "prod": 662,
-      "dev": 460,
+      "prod": 663,
+      "dev": 461,
       "optional": 286,
       "peer": 0,
       "peerOptional": 0,
-      "total": 1236
+      "total": 1238
     }
   }
 }

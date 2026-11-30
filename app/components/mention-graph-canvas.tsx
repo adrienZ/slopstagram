@@ -208,6 +208,8 @@ function createGraph(
       theme.disconnect();
       listeners.abort();
       latest.current.locatorRef.current = null;
+      // Changing the pointer painter flushes the hit canvas repaint that _destructor leaves queued.
+      graph.nodePointerAreaPaint(graph.nodePointerAreaPaint());
       graph._destructor();
     },
   };
