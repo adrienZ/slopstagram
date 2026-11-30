@@ -12,6 +12,9 @@ SHARP_LINUX_DIR=".vercel/sharp-linux"
 FUNCTION_DIR=".vercel/output/functions/__server.func"
 # A Vercel function is limited to 250 MB unzipped, and the demo data ships inside it.
 MAX_OUTPUT_MB=230
+# Linking another project (vercel link) silently redirects every deploy there.
+DEMO_PROJECT="slopstagram-demo"
+DEMO_URL="https://$DEMO_PROJECT.vercel.app"
 
 log() {
   printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*"
@@ -28,6 +31,8 @@ trap 'rmdir "$LOCK_DIR"' EXIT
 
 [ "$(git branch --show-current)" = "demo" ] || fail "the demo is built from the demo branch"
 curl -sf http://127.0.0.1:11434/api/tags > /dev/null || fail "Ollama is not running"
+LINKED_PROJECT=$(node -p "JSON.parse(require('fs').readFileSync('.vercel/project.json', 'utf-8')).projectName")
+[ "$LINKED_PROJECT" = "$DEMO_PROJECT" ] || fail "Vercel is linked to $LINKED_PROJECT, run: vercel link --project $DEMO_PROJECT"
 
 log "ingesting into $SLOPSTAGRAM_DATA_DIR"
 RUN_LOG="$LOG_DIR/last-ingestion.log"
@@ -68,7 +73,10 @@ log "output is ${OUTPUT_MB} MB"
 log "deploying to Vercel"
 vercel deploy --prebuilt --prod --yes > "$LOG_DIR/last-deploy.log" 2>&1 || fail "deploy failed, see $LOG_DIR/last-deploy.log"
 
+DEPLOYED_URL=$(node -p "const log = require('fs').readFileSync('$LOG_DIR/last-deploy.log', 'utf-8'); JSON.parse(log.slice(log.indexOf('{'))).deployment.productionUrl")
+[ "$DEPLOYED_URL" = "$DEMO_URL" ] || fail "deployed to $DEPLOYED_URL instead of $DEMO_URL"
+
 # The password guards every page, so a live deployment answers 401 without it.
-STATUS=$(curl -s -o /dev/null -w '%{http_code}' https://slopstagram-demo.vercel.app/report)
+STATUS=$(curl -s -o /dev/null -w '%{http_code}' "$DEMO_URL/report")
 [ "$STATUS" = "401" ] || fail "the deployment answered $STATUS instead of 401"
 log "done"
