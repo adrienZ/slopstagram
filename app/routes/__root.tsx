@@ -22,6 +22,7 @@ export function RootDocument({ children }: { children: ReactNode }) {
 
 export function rootHead() {
   return {
+    links: [{ rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon.png" }],
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },

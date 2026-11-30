@@ -99,11 +99,7 @@
       "nodes": [
         "node_modules/@ts-morph/common"
       ],
-      "fixAvailable": {
-        "name": "shadcn",
-        "version": "1.0.0",
-        "isSemVerMajor": true
-      }
+      "fixAvailable": true
     },
     "evalite": {
       "name": "evalite",
@@ -239,15 +235,11 @@
         "ts-morph"
       ],
       "effects": [],
-      "range": "<=0.0.0-rc-20261007105214 || >=2.0.0",
+      "range": "<=0.0.0-rc-20261007105214 || 2.0.0 - 4.23.0",
       "nodes": [
         "node_modules/shadcn"
       ],
-      "fixAvailable": {
-        "name": "shadcn",
-        "version": "1.0.0",
-        "isSemVerMajor": true
-      }
+      "fixAvailable": true
     },
     "ts-morph": {
       "name": "ts-morph",
@@ -263,11 +255,7 @@
       "nodes": [
         "node_modules/ts-morph"
       ],
-      "fixAvailable": {
-        "name": "shadcn",
-        "version": "1.0.0",
-        "isSemVerMajor": true
-      }
+      "fixAvailable": true
     }
   },
   "metadata": {
