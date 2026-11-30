@@ -15,6 +15,8 @@ MAX_OUTPUT_MB=230
 # Linking another project (vercel link) silently redirects every deploy there.
 DEMO_PROJECT="slopstagram-demo"
 DEMO_URL="https://$DEMO_PROJECT.vercel.app"
+# Vercel's Linux runtime includes this model name in each summary lookup.
+DEMO_SUMMARY_MODEL="qwen3.5:0.8b"
 
 log() {
   printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*"
@@ -34,9 +36,14 @@ curl -sf http://127.0.0.1:11434/api/tags > /dev/null || fail "Ollama is not runn
 LINKED_PROJECT=$(node -p "JSON.parse(require('fs').readFileSync('.vercel/project.json', 'utf-8')).projectName")
 [ "$LINKED_PROJECT" = "$DEMO_PROJECT" ] || fail "Vercel is linked to $LINKED_PROJECT, run: vercel link --project $DEMO_PROJECT"
 
-log "ingesting into $SLOPSTAGRAM_DATA_DIR"
+curl -sf http://127.0.0.1:11434/api/show \
+  -H 'Content-Type: application/json' --data "{\"model\":\"$DEMO_SUMMARY_MODEL\"}" > /dev/null \
+  || fail "demo summary model is missing, run: ollama pull $DEMO_SUMMARY_MODEL"
+
+log "ingesting into $SLOPSTAGRAM_DATA_DIR with summary model $DEMO_SUMMARY_MODEL"
 RUN_LOG="$LOG_DIR/last-ingestion.log"
-npm run create:report > "$RUN_LOG" 2>&1 || fail "ingestion failed, see $RUN_LOG"
+OLLAMA_USER_SUMMARY_MODEL="$DEMO_SUMMARY_MODEL" npm run create:report > "$RUN_LOG" 2>&1 \
+  || fail "ingestion failed, see $RUN_LOG"
 # A lost Instagram session ends the run without a failing exit code.
 if grep -q "tray fetch failed" "$RUN_LOG"; then
   fail "Instagram refused the tray: run SLOPSTAGRAM_DATA_DIR=$SLOPSTAGRAM_DATA_DIR npm run auth"
