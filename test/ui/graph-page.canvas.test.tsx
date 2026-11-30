@@ -164,6 +164,31 @@ test("the graph says it is loading until its first frame shows every Account", a
   expect(["AD", "BE", "CL"].map((initials) => findPaintedText(initials))).not.toContain(undefined);
 });
 
+test("unmounting the graph finishes pending canvas painting before teardown", async () => {
+  const getContext = vi.spyOn(globalThis.HTMLCanvasElement.prototype, "getContext");
+  const { container, unmount } = await renderer.mountRoute("/graph");
+  await watchCanvas(container);
+  await advance(100);
+
+  const hitCanvas = getContext.mock.contexts.find(
+    (canvas): canvas is HTMLCanvasElement =>
+      canvas instanceof globalThis.HTMLCanvasElement && !canvas.isConnected,
+  );
+
+  const hitContext = hitCanvas?.getContext("2d");
+
+  if (hitContext === undefined || hitContext === null) {
+    throw new Error("force-graph created no hit canvas");
+  }
+
+  const clear = vi.spyOn(hitContext, "clearRect");
+  unmount();
+  clear.mockClear();
+  await advance(1000);
+
+  expect(clear).not.toHaveBeenCalled();
+});
+
 test("clicking a point on the canvas selects it like its button", async () => {
   await settle();
   await clickCanvas(paintedAt("AD"));
