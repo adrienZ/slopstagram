@@ -20,12 +20,15 @@ function placeOf({ id, name }: MentionablePlace): MentionablePlace {
 const placesNamedByTool: PlacesNamedByTool = {
   getFeedUserSummaries: null,
   getMentionConnection: null,
+  getStories: null,
   getTaggedPlace: (output) => (output.status === "found" ? [placeOf(output.place)] : []),
   listAccounts: null,
   listMentionConnections: null,
   listTaggedPlaces: (output) => output.places.map(placeOf),
   searchAccounts: null,
   searchMentionPeople: null,
+  searchStoriesByUser: null,
+  searchStoryById: null,
   searchTaggedPlaces: (output) => output.places.map(placeOf),
 };
 

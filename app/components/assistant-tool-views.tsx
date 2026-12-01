@@ -2,11 +2,14 @@ import { i18n } from "../i18n/index.ts";
 import type { ReactNode } from "react";
 import {
   AtSignIcon,
+  GalleryHorizontalIcon,
+  ImageIcon,
   MapPinIcon,
   MapPinnedIcon,
   NetworkIcon,
   SearchIcon,
   UserSearchIcon,
+  UserRoundSearchIcon,
   UsersIcon,
   WrenchIcon,
 } from "lucide-react";
@@ -28,6 +31,11 @@ import {
   MentionPeople,
 } from "./mention-connections-details.tsx";
 import { TaggedPlaceDetails, TaggedPlaceList } from "./tagged-places-details.tsx";
+import {
+  AccountStoriesDetails,
+  LatestStories,
+  StoryLookupDetails,
+} from "./story-reads-details.tsx";
 import type { ToolCall, ToolOutput } from "../hooks/use-assistant-chat.ts";
 
 interface AssistantToolView<Name extends AssistantToolName> {
@@ -46,6 +54,10 @@ const assistantToolViews: AssistantToolViews = {
   getMentionConnection: {
     icon: <AtSignIcon />,
     Result: ({ output }) => <MentionConnectionDetails read={output} />,
+  },
+  getStories: {
+    icon: <GalleryHorizontalIcon />,
+    Result: ({ output }) => <LatestStories page={output} />,
   },
   getTaggedPlace: {
     icon: <MapPinIcon />,
@@ -76,6 +88,14 @@ const assistantToolViews: AssistantToolViews = {
   searchMentionPeople: {
     icon: <SearchIcon />,
     Result: ({ output }) => <MentionPeople page={output} />,
+  },
+  searchStoriesByUser: {
+    icon: <UserRoundSearchIcon />,
+    Result: ({ output }) => <AccountStoriesDetails read={output} />,
+  },
+  searchStoryById: {
+    icon: <ImageIcon />,
+    Result: ({ output }) => <StoryLookupDetails lookup={output} />,
   },
   searchTaggedPlaces: {
     icon: <SearchIcon />,

@@ -53,7 +53,14 @@ export function readFeedUserSummaries(
 }
 
 export type FeedUserSummary =
-  | { status: "found"; storyCount: number; summary: string; username: string }
+  | {
+      status: "found";
+      storyCount: number;
+      /** The ids of the summarized stories, oldest first, for the chat to show them. */
+      storyIds: Array<string>;
+      summary: string;
+      username: string;
+    }
   | { reason: "no_stories_in_last_24h" | "not_generated"; status: "missing"; username: string }
   | { error: "unknown_account"; status: "error" };
 
@@ -90,6 +97,7 @@ function readFeedUserSummary(
   return {
     status: "found",
     storyCount: feedUser.stories.length,
+    storyIds: feedUser.stories.map(({ media_pk: mediaPk }) => mediaPk),
     summary,
     username: account.username,
   };
@@ -107,6 +115,7 @@ const FeedUserSummarySchema = z.discriminatedUnion("status", [
     status: z.literal("found"),
     username: z.string(),
     storyCount: z.number(),
+    storyIds: z.array(z.string()),
     summary: z.string(),
   }),
   z.object({

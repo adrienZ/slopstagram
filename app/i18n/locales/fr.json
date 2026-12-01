@@ -77,7 +77,12 @@
     "summariesRead": "Résumés lus",
     "summaryPending": "Le résumé n’est pas encore généré : il le sera au prochain relevé des stories.",
     "storiesIn24h_one": "{{count}} story dans les dernières 24 heures",
-    "storiesIn24h_other": "{{count}} stories dans les dernières 24 heures"
+    "storiesIn24h_other": "{{count}} stories dans les dernières 24 heures",
+    "storiesRead": "Stories lues",
+    "storiesOfAccount": "Stories de {{handle}}",
+    "storiesOf": "{{shown}} stories sur {{total}}.",
+    "noStories": "Aucune story.",
+    "unknownStory": "Aucune story n’a l’identifiant {{id}}."
   },
   "mentions": {
     "ambiguousLabel": "Personnes nommées {{query}}",

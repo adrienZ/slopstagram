@@ -5,7 +5,13 @@ import {
   type FeedUserSummaryRuntime,
 } from "@@/core/domains/story-feed/feed-user-summary.ts";
 import { loadStoryFeed } from "../app/loaders/story-feed.ts";
-import { createWorld, now } from "./setup/report-world.ts";
+import {
+  createWorld,
+  imageStoryPk,
+  musicStoryPk,
+  now,
+  plainStoryPk,
+} from "./setup/report-world.ts";
 import { fixDate } from "./mock-helpers.ts";
 
 fixDate(now);
@@ -41,12 +47,14 @@ test("reads the user summary the story feed shows, ignoring an @ prefix and lett
   expect(readFeedUserSummary(world, "@User_072", now)).toStrictEqual({
     status: "found",
     storyCount: 2,
+    storyIds: [plainStoryPk, musicStoryPk],
     summary: "Summary of user_072",
     username: "user_072",
   });
   expect(readFeedUserSummary(world, "user_008", now)).toStrictEqual({
     status: "found",
     storyCount: 1,
+    storyIds: [imageStoryPk],
     summary: "Summary of user_008",
     username: "user_008",
   });

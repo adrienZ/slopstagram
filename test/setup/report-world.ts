@@ -366,6 +366,27 @@ const questionMatchers = forEveryTool([
     },
   },
   {
+    tool: "searchStoryById",
+    match: (question) => {
+      const id = /^story\s+(?<id>\S+)$/iu.exec(question)?.groups?.id;
+
+      return id === undefined ? null : { id };
+    },
+  },
+  {
+    tool: "searchStoriesByUser",
+    match: (question) => {
+      const username = /^stories\s+of\s+(?<username>\S+)/iu.exec(withoutPage(question))?.groups
+        ?.username;
+
+      return username === undefined ? null : { username, ...pageOf(question) };
+    },
+  },
+  {
+    tool: "getStories",
+    match: (question) => (/^latest\s+stories\b/iu.test(question) ? pageOf(question) : null),
+  },
+  {
     tool: "getFeedUserSummaries",
     match: (question) => {
       const { usernames } = mentionsOf(question);

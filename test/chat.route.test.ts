@@ -8,9 +8,11 @@ import {
   assistantGreeting,
   assistantThinking,
   createWorld,
+  imageStoryPk,
   now,
   placeAnswer,
   placesAnswer,
+  musicStoryPk,
   placeId,
   plainStoryPk,
 } from "./setup/report-world.ts";
@@ -45,6 +47,7 @@ test("a mentioned account with a stored user summary streams the tool call, its 
         outcome: {
           status: "found",
           storyCount: 2,
+          storyIds: [plainStoryPk, musicStoryPk],
           summary: "Summary of user_072",
           username: "user_072",
         },
@@ -77,6 +80,7 @@ test("several mentioned accounts stream their summaries in the order asked", asy
         outcome: {
           status: "found",
           storyCount: 2,
+          storyIds: [plainStoryPk, musicStoryPk],
           summary: "Summary of user_072",
           username: "user_072",
         },
@@ -342,12 +346,15 @@ const stepAfterEachTool: Record<keyof AssistantTools, { question: string; thinks
       question: "Connection @user_072 and @user_008",
       thinksAfter: false,
     },
+    getStories: { question: "Latest stories", thinksAfter: false },
     getTaggedPlace: { question: `Place instagram:${placeId}`, thinksAfter: false },
     listAccounts: { question: "Which accounts do you know?", thinksAfter: false },
     listMentionConnections: { question: "Which mentions?", thinksAfter: false },
     listTaggedPlaces: { question: "Which places?", thinksAfter: false },
     searchAccounts: { question: "Search USER_07", thinksAfter: true },
     searchMentionPeople: { question: "Search mentions user", thinksAfter: true },
+    searchStoriesByUser: { question: "Stories of @user_072", thinksAfter: false },
+    searchStoryById: { question: `Story ${plainStoryPk}`, thinksAfter: false },
     searchTaggedPlaces: { question: "Search places CAFÉ", thinksAfter: true },
   };
 
@@ -437,4 +444,115 @@ test("a request that is not a conversation of UI messages is rejected", async (c
 
   expect(responses.map(({ status }) => status)).toStrictEqual([400, 400, 400, 400]);
   expect(world.ollama.requests).toStrictEqual([]);
+});
+
+const storyRead = {
+  [imageStoryPk]: {
+    id: imageStoryPk,
+    owner: "@user_008",
+    date: "2026-10-29T02:12:50.000Z",
+    mediaType: "image",
+    caption: null,
+    description: "Synthetic scene 0",
+    text: "Synthetic sign 0",
+    stickers: [],
+    places: ["Synthetic Cafe"],
+  },
+  [plainStoryPk]: {
+    id: plainStoryPk,
+    owner: "@user_072",
+    date: "2026-10-29T10:55:48.000Z",
+    mediaType: "image",
+    caption: null,
+    description: "Synthetic scene 1",
+    text: "Synthetic sign 1",
+    stickers: [],
+    places: [],
+  },
+  [musicStoryPk]: {
+    id: musicStoryPk,
+    owner: "@user_072",
+    date: "2026-10-29T11:00:00.000Z",
+    mediaType: "image",
+    caption: null,
+    description: "Synthetic scene 2",
+    text: "Synthetic sign 2",
+    stickers: ["@user_114", "Original"],
+    places: [],
+  },
+};
+
+test("asking for the latest stories streams the getStories call and the stories of the last 24 hours, the latest first", async (context) => {
+  const world = await createWorld(context);
+  await world.run();
+
+  const [firstPage, nextPage] = await Promise.all(
+    ["Latest stories", "Latest stories offset 2"].map(
+      async (question) =>
+        await readChunks(
+          await handleChatRequest(world.runtime, chatRequest(userMessage(question))),
+        ),
+    ),
+  );
+
+  expect(firstPage.toolInputs).toStrictEqual([{ input: {}, toolName: "getStories" }]);
+  expect(firstPage.toolOutputs).toStrictEqual([
+    {
+      stories: [storyRead[musicStoryPk], storyRead[plainStoryPk], storyRead[imageStoryPk]],
+      total: 3,
+      nextOffset: null,
+    },
+  ]);
+  expect(firstPage.text).toBe(assistantAnswer);
+  expect(nextPage.toolOutputs).toStrictEqual([
+    { stories: [storyRead[imageStoryPk]], total: 3, nextOffset: null },
+  ]);
+});
+
+test("reading a story by its id streams the searchStoryById call and the story, or unknown", async (context) => {
+  const world = await createWorld(context);
+  await world.run();
+
+  const [found, unknown] = await Promise.all(
+    [`Story ${plainStoryPk}`, "Story 1"].map(
+      async (question) =>
+        await readChunks(
+          await handleChatRequest(world.runtime, chatRequest(userMessage(question))),
+        ),
+    ),
+  );
+
+  expect(found.toolInputs).toStrictEqual([
+    { input: { id: plainStoryPk }, toolName: "searchStoryById" },
+  ]);
+  expect(found.toolOutputs).toStrictEqual([{ status: "found", story: storyRead[plainStoryPk] }]);
+  expect(unknown.toolOutputs).toStrictEqual([{ id: "1", status: "unknown" }]);
+});
+
+test("asking for the stories of an account streams the searchStoriesByUser call and its stories, ignoring case", async (context) => {
+  const world = await createWorld(context);
+  await world.run();
+
+  const [found, unknown] = await Promise.all(
+    ["Stories of @USER_072", "Stories of @user_999"].map(
+      async (question) =>
+        await readChunks(
+          await handleChatRequest(world.runtime, chatRequest(userMessage(question))),
+        ),
+    ),
+  );
+
+  expect(found.toolInputs).toStrictEqual([
+    { input: { username: "@USER_072" }, toolName: "searchStoriesByUser" },
+  ]);
+  expect(found.toolOutputs).toStrictEqual([
+    {
+      status: "found",
+      handle: "@user_072",
+      stories: [storyRead[musicStoryPk], storyRead[plainStoryPk]],
+      total: 2,
+      nextOffset: null,
+    },
+  ]);
+  expect(unknown.toolOutputs).toStrictEqual([{ status: "unknown", username: "user_999" }]);
 });

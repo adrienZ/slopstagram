@@ -8,17 +8,26 @@ import { createGetTaggedPlaceTool } from "@@/core/domains/places/get-tagged-plac
 import { createListTaggedPlacesTool } from "@@/core/domains/places/list-tagged-places.tool.ts";
 import { createSearchTaggedPlacesTool } from "@@/core/domains/places/search-tagged-places.tool.ts";
 import { createGetFeedUserSummariesTool } from "@@/core/domains/story-feed/get-feed-user-summaries.tool.ts";
+import { createGetStoriesTool } from "@@/core/domains/story-feed/get-stories.tool.ts";
+import { createSearchStoriesByUserTool } from "@@/core/domains/story-feed/search-stories-by-user.tool.ts";
+import { createSearchStoryByIdTool } from "@@/core/domains/story-feed/search-story-by-id.tool.ts";
 
 // A tool module missing from the registry fails `knip --production` as an unused file.
 
-/** Reasoning is off after a read: with it on, a small model often answers inside its reasoning and sends no text. */
+/**
+ * Reasoning is off after a read: with it on, a small model often answers inside its reasoning and sends no text.
+ * The story searches are reads: they return whole stories, so the answer follows them.
+ */
 const readTools = {
   getFeedUserSummaries: createGetFeedUserSummariesTool,
   getMentionConnection: createGetMentionConnectionTool,
+  getStories: createGetStoriesTool,
   getTaggedPlace: createGetTaggedPlaceTool,
   listAccounts: createListAccountsTool,
   listMentionConnections: createListMentionConnectionsTool,
   listTaggedPlaces: createListTaggedPlacesTool,
+  searchStoriesByUser: createSearchStoriesByUserTool,
+  searchStoryById: createSearchStoryByIdTool,
 };
 
 /** The model keeps reasoning after a lookup, to decide what to read next. */

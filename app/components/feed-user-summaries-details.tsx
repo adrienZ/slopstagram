@@ -5,6 +5,7 @@ import type {
   RequestedFeedUserSummary,
 } from "@@/core/domains/story-feed/feed-user-summary.ts";
 import { formatUserHandle } from "../utils/helper.ts";
+import { AssistantStories } from "./assistant-stories.tsx";
 
 function describeOutcome(outcome: FeedUserSummary, handle: string, t: TFunction): string {
   if (outcome.status === "found") {
@@ -43,6 +44,12 @@ export function FeedUserSummariesDetails({
               )}
             </span>
             <p className="tw:leading-relaxed">{describeOutcome(outcome, handle, t)}</p>
+            {outcome.status === "found" && (
+              <AssistantStories
+                ids={outcome.storyIds}
+                label={t("assistant.storiesOfAccount", { handle })}
+              />
+            )}
           </li>
         );
       })}
