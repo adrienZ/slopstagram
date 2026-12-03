@@ -75,7 +75,7 @@
       "effects": [
         "evalite"
       ],
-      "range": "<=10.1.8",
+      "range": "<=10.1.1",
       "nodes": [
         "node_modules/@fastify/static"
       ],
@@ -84,6 +84,35 @@
         "version": "0.10.1",
         "isSemVerMajor": true
       }
+    },
+    "cross-spawn": {
+      "name": "cross-spawn",
+      "severity": "critical",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1250823,
+          "name": "cross-spawn",
+          "dependency": "cross-spawn",
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "severity": "critical",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <7.1.0"
+        }
+      ],
+      "effects": [],
+      "range": "7.0.0 - 7.0.6",
+      "nodes": [
+        "node_modules/cross-spawn"
+      ],
+      "fixAvailable": true
     },
     "evalite": {
       "name": "evalite",
@@ -145,7 +174,7 @@
       "isDirect": false,
       "via": [
         {
-          "source": 1244013,
+          "source": 1250742,
           "name": "glob",
           "dependency": "glob",
           "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
@@ -158,14 +187,14 @@
             "score": 0,
             "vectorString": null
           },
-          "range": ">=9.0.0 <=14.0.1"
+          "range": ">=9.0.0 <13.0.7"
         },
         "minimatch"
       ],
       "effects": [
         "@fastify/static"
       ],
-      "range": "9.0.0 - 14.0.1",
+      "range": "9.0.0 - 13.0.7",
       "nodes": [
         "node_modules/glob"
       ],
@@ -195,12 +224,28 @@
             "vectorString": null
           },
           "range": ">=7.0.0 <11.0.1"
+        },
+        {
+          "source": 1251034,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "range": ">=7.4.0 <=11.0.7"
         }
       ],
       "effects": [
         "glob"
       ],
-      "range": "7.0.0 - 11.0.0",
+      "range": "7.0.0 - 11.0.7",
       "nodes": [
         "node_modules/minimatch"
       ],
@@ -217,8 +262,8 @@
       "low": 0,
       "moderate": 4,
       "high": 1,
-      "critical": 0,
-      "total": 5
+      "critical": 1,
+      "total": 6
     },
     "dependencies": {
       "prod": 661,
