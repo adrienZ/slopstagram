@@ -10,7 +10,7 @@ everything lives in a local SQLite database.
 
 [![Check](https://github.com/adrienZ/slopstagram/actions/workflows/check.yml/badge.svg)](https://github.com/adrienZ/slopstagram/actions/workflows/check.yml)
 [![SonarQube Cloud Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=adrienZ_slopstagram&metric=alert_status)](https://sonarcloud.io/summary/overall?id=adrienZ_slopstagram)
-![Node.js 24+](https://img.shields.io/badge/node-%E2%89%A524-339933?logo=nodedotjs&logoColor=white)
+![Node.js 26+](https://img.shields.io/badge/node-%E2%89%A526-339933?logo=nodedotjs&logoColor=white)
 ![Local AI with Ollama](https://img.shields.io/badge/AI-local%20with%20Ollama-000000?logo=ollama&logoColor=white)
 
 <table>
