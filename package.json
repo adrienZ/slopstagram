@@ -115,10 +115,8 @@
   },
   "overrides": {
     "evalite": {
-      "@fastify/static": "^10.1.12",
       "ai": "$ai",
-      "better-sqlite3": "$better-sqlite3",
-      "file-type": "^22.3.0"
+      "better-sqlite3": "$better-sqlite3"
     }
   },
   "lint-staged": {
