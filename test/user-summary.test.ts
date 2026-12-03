@@ -39,13 +39,19 @@ function requestBodyToString(body: BodyInit | null | undefined): string {
 describe(resolveUserSummariesForReport, () => {
   it.for([
     ["darwin", "arm64", "qwen3.5:0.8b-mlx"],
+    ["darwin", "arm64", "qwen3.5:0.8b", "qwen3.5:0.8b"],
     ["darwin", "x64", "qwen3.5:0.8b"],
     ["linux", "x64", "qwen3.5:0.8b"],
     ["win32", "x64", "qwen3.5:0.8b"],
     ["win32", "arm64", "qwen3.5:0.8b"],
   ] as const)(
     "generates and reuses summaries on %s/%s with %s",
-    async ([platform, architecture, expectedModel], context) => {
+    async ([platform, architecture, expectedModel, modelOverride], context) => {
+      vi.stubEnv("OLLAMA_USER_SUMMARY_MODEL", modelOverride);
+      context.onTestFinished(() => {
+        vi.unstubAllEnvs();
+      });
+
       const report = createSummaryReport();
 
       const runtime = await createTestRuntime(context, {

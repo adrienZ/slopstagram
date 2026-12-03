@@ -23,6 +23,12 @@ export function getUserSummaryModel(
   platform: NodeJS.Platform = process.platform,
   architecture: string = process.arch,
 ): string {
+  const configuredModel = process.env.OLLAMA_USER_SUMMARY_MODEL?.trim() ?? "";
+
+  if (configuredModel.length > 0) {
+    return configuredModel;
+  }
+
   return platform === "darwin" && architecture === "arm64"
     ? USER_SUMMARY_MLX_MODEL
     : USER_SUMMARY_PORTABLE_MODEL;
