@@ -63,12 +63,15 @@ test("tools/list advertises every Assistant tool with its description and schema
   expect(tools.map(({ name }) => name).toSorted()).toStrictEqual([
     "getFeedUserSummaries",
     "getMentionConnection",
+    "getStories",
     "getTaggedPlace",
     "listAccounts",
     "listMentionConnections",
     "listTaggedPlaces",
     "searchAccounts",
     "searchMentionPeople",
+    "searchStoriesByUser",
+    "searchStoryById",
     "searchTaggedPlaces",
   ]);
 });

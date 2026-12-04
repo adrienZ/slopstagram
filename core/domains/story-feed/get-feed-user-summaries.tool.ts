@@ -12,7 +12,7 @@ Use it when the message mentions one or more accounts, usually as @username, and
 Do not use it to list or discover the accounts, or for a message that names no account.
 
 The result lists, in the order asked, each "requestedUsername" with its "handle" (@username: copy it as is to name the account) and its "outcome", whose "status" is:
-- "found": "summary" is the stored user summary and "storyCount" the number of stories in the last 24 hours.
+- "found": "summary" is the stored user summary, "storyCount" the number of stories in the last 24 hours and "storyIds" their ids.
 - "missing" with reason "no_stories_in_last_24h": the account published no story in the last 24 hours.
 - "missing" with reason "not_generated": the account has stories, but their summary is not generated yet; it will be after the next fetch run.
 - "error" with error "unknown_account": no account has this username.`;

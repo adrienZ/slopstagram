@@ -4,14 +4,17 @@ import { http } from "msw";
 import { Route } from "../../app/routes/chat.tsx";
 import { loadChatPage } from "../../app/loaders/chat.ts";
 import { handleChatRequest } from "../../app/routes/api/chat.ts";
+import { handleStoryCardsRequest } from "../../app/routes/api/story-cards.ts";
 import { createPageRenderer } from "../render-page.ts";
 import { createMockServer } from "../setup/mock-server.ts";
 import {
   assistantGreeting,
   assistantThinking,
   createWorld,
+  musicStoryPk,
   now,
   placeId,
+  plainStoryPk,
 } from "../setup/report-world.ts";
 import { seedLongConnectionGraphDatabase } from "../setup/mention-graph-seed.ts";
 
@@ -36,6 +39,7 @@ async function mountChat(world: Awaited<ReturnType<typeof createWorld>>) {
 
       return await handleChatRequest(world.runtime, request);
     }),
+    http.get("*/api/story-cards", ({ request }) => handleStoryCardsRequest(world.runtime, request)),
   );
   const page = await createPageRenderer(Route, loadChatPage(world), "/chat").mountRoute("/chat");
 
@@ -103,6 +107,58 @@ test("asking about an account traces the read, then renders the written answer",
   await chat.user.click(reasoning);
   expect(screen.getByText(assistantThinking)).toBeVisible();
   await vi.waitFor(() => expect(screen.getByRole("button", { name: "Envoyer" })).toBeEnabled());
+});
+
+test("a summary read shows its stories, fading in one after the other, and a click opens one in the lightbox", async (context) => {
+  const chat = await mountChat(await fetchedWorld(context));
+
+  await chat.ask("What did @user_072 post today?");
+  await screen.findByText("answer");
+  await chat.user.click(screen.getByRole("button", { name: /^getFeedUserSummaries\b/u }));
+
+  const stories = await screen.findByRole("list", { name: "Stories de @user_072" });
+  const items = within(stories).getAllByRole("listitem");
+  expect(items.map((item) => item.style.getPropertyValue("--stagger-index"))).toStrictEqual([
+    "0",
+    "1",
+  ]);
+  expect(items.at(0)).toHaveClass("tw:animate-[story-fade-in_320ms_ease-out_both]");
+
+  await chat.user.click(
+    within(stories).getByRole("button", { name: `Ouvrir aperçu ${plainStoryPk}` }),
+  );
+  const dialog = within(await screen.findByRole("dialog"));
+  expect(dialog.getByRole("link", { name: /user_072/u })).toHaveAttribute(
+    "href",
+    "/users/user_072",
+  );
+  await chat.user.click(dialog.getByRole("button", { name: "Image suivante" }));
+  expect(dialog.getByRole("img", { name: `aperçu ${musicStoryPk}` })).toBeVisible();
+  await chat.user.keyboard("{Escape}");
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  // The chat keeps its URL: the open story is the chat's own state.
+  expect(chat.router.state.location.href).toBe("/chat");
+});
+
+test("the story tools trace the stories they read, or say what they did not find", async (context) => {
+  const chat = await mountChat(await fetchedWorld(context));
+
+  await chat.ask("Stories of @user_072");
+  await screen.findByText("answer");
+  await chat.user.click(screen.getByRole("button", { name: /^searchStoriesByUser\b/u }));
+  const stories = await screen.findByRole("list", { name: "Stories de @user_072" });
+  expect(
+    within(stories)
+      .getAllByRole("button")
+      .map((button) => button.dataset.storyPreview),
+  ).toStrictEqual([musicStoryPk, plainStoryPk]);
+
+  await chat.ask("Story 1");
+  await vi.waitFor(() => {
+    expect(screen.getAllByText("answer")).toHaveLength(2);
+  });
+  await chat.user.click(screen.getByRole("button", { name: /^searchStoryById\b/u }));
+  expect(screen.getByText("Aucune story n’a l’identifiant 1.")).toBeVisible();
 });
 
 test("several accounts trace one read of their summaries", async (context) => {

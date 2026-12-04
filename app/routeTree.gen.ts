@@ -15,6 +15,7 @@ import { Route as MapRouteImport } from './routes/map'
 import { Route as ReportRouteImport } from './routes/report'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiMcpRouteImport } from './routes/api/mcp'
+import { Route as ApiStoryCardsRouteImport } from './routes/api/story-cards'
 import { Route as MediaSplatRouteImport } from './routes/media/$'
 import { Route as UsersUsernameRouteImport } from './routes/users/$username'
 
@@ -48,6 +49,11 @@ const ApiMcpRoute = ApiMcpRouteImport.update({
   path: '/api/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiStoryCardsRoute = ApiStoryCardsRouteImport.update({
+  id: '/api/story-cards',
+  path: '/api/story-cards',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MediaSplatRoute = MediaSplatRouteImport.update({
   id: '/media/$',
   path: '/media/$',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/report': typeof ReportRoute
   '/api/chat': typeof ApiChatRoute
   '/api/mcp': typeof ApiMcpRoute
+  '/api/story-cards': typeof ApiStoryCardsRoute
   '/media/$': typeof MediaSplatRoute
   '/users/$username': typeof UsersUsernameRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/report': typeof ReportRoute
   '/api/chat': typeof ApiChatRoute
   '/api/mcp': typeof ApiMcpRoute
+  '/api/story-cards': typeof ApiStoryCardsRoute
   '/media/$': typeof MediaSplatRoute
   '/users/$username': typeof UsersUsernameRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/report': typeof ReportRoute
   '/api/chat': typeof ApiChatRoute
   '/api/mcp': typeof ApiMcpRoute
+  '/api/story-cards': typeof ApiStoryCardsRoute
   '/media/$': typeof MediaSplatRoute
   '/users/$username': typeof UsersUsernameRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/report'
     | '/api/chat'
     | '/api/mcp'
+    | '/api/story-cards'
     | '/media/$'
     | '/users/$username'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/report'
     | '/api/chat'
     | '/api/mcp'
+    | '/api/story-cards'
     | '/media/$'
     | '/users/$username'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/report'
     | '/api/chat'
     | '/api/mcp'
+    | '/api/story-cards'
     | '/media/$'
     | '/users/$username'
   fileRoutesById: FileRoutesById
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   ReportRoute: typeof ReportRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiMcpRoute: typeof ApiMcpRoute
+  ApiStoryCardsRoute: typeof ApiStoryCardsRoute
   MediaSplatRoute: typeof MediaSplatRoute
   UsersUsernameRoute: typeof UsersUsernameRoute
 }
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiMcpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/story-cards': {
+      id: '/api/story-cards'
+      path: '/api/story-cards'
+      fullPath: '/api/story-cards'
+      preLoaderRoute: typeof ApiStoryCardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/media/$': {
       id: '/media/$'
       path: '/media/$'
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReportRoute: ReportRoute,
   ApiChatRoute: ApiChatRoute,
   ApiMcpRoute: ApiMcpRoute,
+  ApiStoryCardsRoute: ApiStoryCardsRoute,
   MediaSplatRoute: MediaSplatRoute,
   UsersUsernameRoute: UsersUsernameRoute,
 }

@@ -9,7 +9,7 @@ import type { VisionRepository } from "@@/core/domains/database/repositories/vis
 import { readCurrentVisionResult } from "@@/core/domains/vision/vision-analysis.ts";
 import { getStoryDate, getStoryDayRange, storyDateSchema } from "./story-days.ts";
 
-function getMediaType(value: number | undefined): "image" | "video" | null {
+export function getMediaType(value: number | undefined): "image" | "video" | null {
   if (value === 1) {
     return "image";
   }

@@ -77,7 +77,12 @@
     "summariesRead": "Summaries read",
     "summaryPending": "The summary is not generated yet: it will be at the next story fetch.",
     "storiesIn24h_one": "{{count}} story in the last 24 hours",
-    "storiesIn24h_other": "{{count}} stories in the last 24 hours"
+    "storiesIn24h_other": "{{count}} stories in the last 24 hours",
+    "storiesRead": "Stories read",
+    "storiesOfAccount": "Stories of {{handle}}",
+    "storiesOf": "{{shown}} stories out of {{total}}.",
+    "noStories": "No story.",
+    "unknownStory": "No story has the id {{id}}."
   },
   "mentions": {
     "ambiguousLabel": "People named {{query}}",
