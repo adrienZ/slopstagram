@@ -33,7 +33,10 @@ trap 'rmdir "$LOCK_DIR"' EXIT
 
 [ "$(git branch --show-current)" = "demo" ] || fail "the demo is built from the demo branch"
 curl -sf http://127.0.0.1:11434/api/tags > /dev/null || fail "Ollama is not running"
-LINKED_PROJECT=$(node -p "JSON.parse(require('fs').readFileSync('.vercel/project.json', 'utf-8')).projectName")
+# A fresh clone or a cleaned tree has no .vercel folder: without this check node crashes with ENOENT and no ABORT line.
+[ -f .vercel/project.json ] || fail "this folder is not linked to Vercel, run: vercel link --project $DEMO_PROJECT"
+LINKED_PROJECT=$(node -p "JSON.parse(require('fs').readFileSync('.vercel/project.json', 'utf-8')).projectName") \
+  || fail "cannot read .vercel/project.json, run: vercel link --project $DEMO_PROJECT"
 [ "$LINKED_PROJECT" = "$DEMO_PROJECT" ] || fail "Vercel is linked to $LINKED_PROJECT, run: vercel link --project $DEMO_PROJECT"
 
 curl -sf http://127.0.0.1:11434/api/show \
