@@ -6,7 +6,7 @@
   "author": "",
   "type": "module",
   "scripts": {
-    "prepare": "husky && ([ -n \"$CI\" ] || skills install --agent claude-code)",
+    "prepare": "husky && ([ -n \"$CI\" ] || skills install --agent claude-code codex)",
     "postinstall": "npm audit --json > audit.json || true",
     "auth": "tsx scripts/auth.ts",
     "create:report": "tsx scripts/create-report.ts",
