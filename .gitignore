@@ -17,3 +17,7 @@ data/*
 
 # evalite
 evalite-export/
+
+# Agent skills, restored from skills-lock.json on install
+.agents/skills
+.claude/skills

@@ -241,7 +241,8 @@ npm run eval
 
 ### Matt Pocock's engineering skills
 
-This repository is configured for Matt Pocock's engineering skills. The
+This repository is configured for Matt Pocock's engineering skills, pinned in
+`skills-lock.json` and installed by `npm install`. The
 [agent instructions](./AGENTS.md#agent-skills) point to the repository conventions:
 
 - [Issue tracker](./docs/agents/issue-tracker.md): GitHub Issues in `adrienZ/slopstagram`.
