@@ -3,6 +3,14 @@
 Even if I talk to you in french always use english when writing a issue, commit or a PR on Github.
 Comments should only be added to things that cannot be inferred, otherwise comments explain why you did something not what it does. Favour clean code over commented code.
 
+## Skills
+
+Agent skills come from [skills.sh](https://skills.sh) and are pinned in `skills-lock.json`. Only the lock file is versioned: `.agents/skills` and `.claude/skills` are gitignored and restored by the `prepare` script (`skills install --agent claude-code`, skipped when `CI` is set).
+
+- Add a skill: `npm exec --no-install -- skills add <owner/repo> --skill <name> -y --agent claude-code`, then commit `skills-lock.json`.
+- Update skills: `npm exec --no-install -- skills update -p -y`, then commit `skills-lock.json`.
+- Restore skills by hand: `npm exec --no-install -- skills install --agent claude-code`.
+
 ## Bunqueue
 
 This project runs on Node.js and uses [bunqueue](https://bunqueue.dev) in server
