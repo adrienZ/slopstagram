@@ -41,7 +41,7 @@ jobs:
         with:
           # Coverage exclusions: the MapLibre canvas needs WebGL, which jsdom lacks, so tests replace it with a fake (test/AGENTS.md).
           # Ignored S4036: the Bunqueue server is spawned as a fixed command with the PATH of the server that started it.
-          args: >
+          args: |
             -Dsonar.organization=adrienz
             -Dsonar.projectKey=adrienZ_slopstagram
             -Dsonar.sources=core,scripts,app,nitro
