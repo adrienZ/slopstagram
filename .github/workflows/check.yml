@@ -38,5 +38,19 @@ jobs:
       - name: SonarQube scan
         if: ${{ success() && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main') }}
         uses: SonarSource/sonarqube-scan-action@ba9859eae8dd6bd29e412f25ddbbef3d032000f4 # v8.2.2
+        with:
+          # Coverage exclusions: the MapLibre canvas needs WebGL, which jsdom lacks, so tests replace it with a fake (test/AGENTS.md).
+          # Ignored S4036: the Bunqueue server is spawned as a fixed command with the PATH of the server that started it.
+          args: |
+            -Dsonar.organization=adrienz
+            -Dsonar.projectKey=adrienZ_slopstagram
+            -Dsonar.sources=core,scripts,app,nitro
+            -Dsonar.tests=test
+            -Dsonar.test.inclusions=test/**/*.test.ts,test/**/*.test.tsx
+            -Dsonar.coverage.exclusions=app/shadcn/**,app/routeTree.gen.ts,app/components/location-map-canvas.tsx
+            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+            -Dsonar.issue.ignore.multicriteria=spawnFixedCommand
+            -Dsonar.issue.ignore.multicriteria.spawnFixedCommand.ruleKey=typescript:S4036
+            -Dsonar.issue.ignore.multicriteria.spawnFixedCommand.resourceKey=nitro/plugins/warm-cache.ts
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
