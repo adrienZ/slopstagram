@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { expect, type TestContext } from "vitest";
+import { expect, type TestContext } from "vite-plus/test";
 import sharp from "sharp";
 import { z } from "zod";
 import type { InferToolInput } from "ai";

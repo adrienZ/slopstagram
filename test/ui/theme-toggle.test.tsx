@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 import { act, screen, within } from "@testing-library/react";
 import { Route } from "../../app/routes/report.tsx";
 import { loadStoryFeed } from "../../app/loaders/story-feed.ts";

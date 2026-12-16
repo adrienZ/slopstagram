@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { findMentions } from "../app/utils/mentions.ts";
 
 function findMentionedUsernames(text: string): Array<string> {

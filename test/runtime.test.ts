@@ -1,4 +1,4 @@
-import { expect, test, type OnTestFinishedHandler } from "vitest";
+import { expect, test, type OnTestFinishedHandler } from "vite-plus/test";
 import { fetchStories } from "@@/core/domains/fetch-run/stories.ts";
 import { getProductionRuntime } from "@@/core/domains/runtime/production-runtime.ts";
 import { createCapturingLogger } from "./mock-helpers.ts";

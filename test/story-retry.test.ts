@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
 import { requestWithRetry } from "@@/core/domains/instagram/story-retry.ts";
 import type { InstagramClientResponse } from "@@/core/domains/instagram/instagram-types.ts";
 import { createMockLogger, fixedNow, response } from "./mock-helpers.ts";

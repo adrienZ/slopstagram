@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 import { loadAccountTimeline } from "../app/loaders/account-timeline.ts";
 import { saveCurrentVision } from "./mock-helpers.ts";
 import { createTestRuntime } from "./setup/test-runtime.ts";

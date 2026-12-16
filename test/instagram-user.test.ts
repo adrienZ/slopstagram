@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { persistReportInstagramUsers } from "@@/core/domains/accounts/instagram-user.ts";
 import type { StoriesManifestReport } from "@@/core/domains/fetch-run/report-types.ts";
 import { createTestRuntime } from "./setup/test-runtime.ts";

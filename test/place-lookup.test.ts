@@ -1,4 +1,4 @@
-import { assert, test, expect, vi } from "vitest";
+import { assert, test, expect, vi } from "vite-plus/test";
 import { eq } from "drizzle-orm";
 import { createDrizzle } from "@@/core/domains/database/client.ts";
 import {

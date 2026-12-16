@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test, vi, type TestContext } from "vitest";
+import { afterEach, beforeEach, expect, test, vi, type TestContext } from "vite-plus/test";
 import { screen, within } from "@testing-library/react";
 import { http } from "msw";
 import { Route } from "../../app/routes/chat.tsx";
@@ -102,7 +102,9 @@ test("asking about an account traces the read, then renders the written answer",
   expect(screen.queryByText(assistantThinking)).not.toBeInTheDocument();
   await chat.user.click(reasoning);
   expect(screen.getByText(assistantThinking)).toBeVisible();
-  await vi.waitFor(() => expect(screen.getByRole("button", { name: "Envoyer" })).toBeEnabled());
+  await vi.waitFor(() => {
+    expect(screen.getByRole("button", { name: "Envoyer" })).toBeEnabled();
+  });
 });
 
 test("several accounts trace one read of their summaries", async (context) => {
@@ -221,7 +223,9 @@ test("searching a place traces the search, which lists the matches or says there
   await vi.waitFor(() => {
     expect(screen.getAllByRole("button", { name: /^searchTaggedPlaces\b/u })).toHaveLength(2);
   });
-  await vi.waitFor(() => expect(screen.getByRole("button", { name: "Envoyer" })).toBeEnabled());
+  await vi.waitFor(() => {
+    expect(screen.getByRole("button", { name: "Envoyer" })).toBeEnabled();
+  });
   const [, louvreSearch] = screen.getAllByRole("button", { name: /^searchTaggedPlaces\b/u });
   await chat.user.click(louvreSearch);
   expect(screen.getByText("Aucun lieu trouvé.")).toBeVisible();
@@ -280,7 +284,9 @@ test("a name several stories carry traces its candidates, and a search lists the
   ]);
 
   await chat.ask("Search mentions dup");
-  await vi.waitFor(() => expect(screen.getByRole("button", { name: "Envoyer" })).toBeEnabled());
+  await vi.waitFor(() => {
+    expect(screen.getByRole("button", { name: "Envoyer" })).toBeEnabled();
+  });
   await chat.user.click(screen.getByRole("button", { name: /^searchMentionPeople\b/u }));
   expect(
     within(screen.getByRole("list", { name: "Personnes trouvées" })).getByRole("listitem"),
@@ -298,7 +304,9 @@ test("a mention read without an observation says so", async (context) => {
   ).toBeVisible();
 
   await chat.ask("Which mentions of zed?");
-  await vi.waitFor(() => expect(screen.getByRole("button", { name: "Envoyer" })).toBeEnabled());
+  await vi.waitFor(() => {
+    expect(screen.getByRole("button", { name: "Envoyer" })).toBeEnabled();
+  });
   await chat.user.click(screen.getByRole("button", { name: /^listMentionConnections\b/u }));
   expect(screen.getByText("Personne ne s’appelle zed dans les mentions.")).toBeVisible();
 });

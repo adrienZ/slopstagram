@@ -1,4 +1,4 @@
-import { expect, test, vi } from "vitest";
+import { expect, test, vi } from "vite-plus/test";
 import { navigateToReportDate, getDisabledStoryDates } from "../app/utils/story-navigation.ts";
 import { mockJsdomPolyfillValue } from "./setup/define-property.ts";
 

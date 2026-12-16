@@ -1,5 +1,5 @@
 import { Buffer } from "node:buffer";
-import { test, expect } from "vitest";
+import { test, expect } from "vite-plus/test";
 import { resolveAppleCaptionsForReport } from "@@/core/domains/vision/apple-caption.ts";
 import { AppleOcrUnavailableError } from "@@/core/domains/vision/apple-ocr.ts";
 import { fetchStories } from "@@/core/domains/fetch-run/stories.ts";

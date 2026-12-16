@@ -1,4 +1,4 @@
-import { expect, test, type TestContext } from "vitest";
+import { expect, test, type TestContext } from "vite-plus/test";
 import type { Runtime } from "@@/core/domains/runtime/runtime.ts";
 import { loadMentionGraph, type MentionGraphPageData } from "../app/loaders/mention-graph.ts";
 import { createTestRuntime, shareTestRuntime } from "./setup/test-runtime.ts";

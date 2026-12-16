@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, type TestContext } from "vitest";
+import { afterAll, beforeAll, type TestContext } from "vite-plus/test";
 import type { DrizzleDatabase } from "@@/core/domains/database/client.ts";
 import {
   createRuntime,

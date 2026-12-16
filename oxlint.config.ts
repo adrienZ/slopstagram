@@ -1,4 +1,4 @@
-import { defineConfig } from "oxlint";
+import type { OxlintConfig } from "vite-plus/lint";
 import ultracite from "ultracite/oxlint/core";
 import antiSlop from "ultracite/oxlint/anti-slop";
 import drizzle from "ultracite/oxlint/drizzle";
@@ -8,6 +8,11 @@ import react from "ultracite/oxlint/react";
 import shadcn from "ultracite/oxlint/shadcn";
 import tanstack from "ultracite/oxlint/tanstack";
 import vitest from "ultracite/oxlint/vitest";
+
+// Vite+ reads this object from the `lint` field of vite.config.ts, so it is a plain export.
+function defineConfig<T extends OxlintConfig>(config: T & OxlintConfig): T {
+  return config;
+}
 
 interface RestrictedPath {
   name: string;

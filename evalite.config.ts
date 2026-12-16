@@ -1,6 +1,6 @@
 import process from "node:process";
 import { defineConfig } from "evalite/config";
-import { configDefaults } from "vitest/config";
+import { configDefaults } from "vite-plus";
 import { createSqliteStorage } from "evalite/sqlite-storage";
 
 // `npm run eval` runs evals/*.eval.ts against the local Ollama server. See AGENTS.md.

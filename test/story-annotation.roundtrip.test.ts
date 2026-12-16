@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { URL, fileURLToPath } from "node:url";
 import { migrate } from "drizzle-orm/node-sqlite/migrator";
-import { assert, test, expect } from "vitest";
+import { assert, test, expect } from "vite-plus/test";
 import { createDrizzle } from "@@/core/domains/database/client.ts";
 import { migrateDatabase } from "@@/core/domains/database/migrate.ts";
 import { InstagramUserRepository } from "@@/core/domains/database/repositories/instagram-user-repository.ts";
