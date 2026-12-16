@@ -1,5 +1,5 @@
-import { describe, it } from "vitest";
-import { RuleTester } from "oxlint/plugins-dev";
+import { describe, it } from "vite-plus/test";
+import { RuleTester } from "vite-plus/lint/plugins-dev";
 import domainLayering from "../../oxlint/plugins/rules/domain-layering.ts";
 
 // The tester registers its cases through vitest's suite functions.

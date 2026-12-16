@@ -1,5 +1,5 @@
 import { Buffer } from "node:buffer";
-import { type TestContext, expect, test } from "vitest";
+import { type TestContext, expect, test } from "vite-plus/test";
 import { getRouter } from "../app/router.tsx";
 import { Route as mediaRoute, handleMediaRequest } from "../app/routes/media/$.ts";
 import type { CacheStorage } from "@@/core/domains/media-store/cache-storage.ts";

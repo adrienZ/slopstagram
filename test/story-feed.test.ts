@@ -1,4 +1,4 @@
-import { test, type TestContext, expect } from "vitest";
+import { test, type TestContext, expect } from "vite-plus/test";
 import { ZodError } from "zod";
 import { createStoryFeed, createReportFeed } from "@@/core/domains/story-feed/story-feed.ts";
 import { getStoryDate, getStoryDayRange } from "@@/core/domains/story-feed/story-days.ts";

@@ -1,5 +1,5 @@
 import { Buffer } from "node:buffer";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import sharp from "sharp";
 import { readBytes } from "@@/core/domains/media-store/cache-storage.ts";
 import { cacheReportImages } from "@@/core/domains/media-store/image-cache.ts";

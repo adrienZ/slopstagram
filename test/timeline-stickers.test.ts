@@ -1,4 +1,4 @@
-import { test, expect } from "vitest";
+import { test, expect } from "vite-plus/test";
 import { groupTimelineStickers, formatStickerLabel } from "../app/utils/timeline-stickers.ts";
 import { presentSticker } from "../app/utils/sticker-presentation.ts";
 import type { UserTimelineStory } from "@@/core/domains/database/repositories/story-repository.ts";

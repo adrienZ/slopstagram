@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, URL } from "node:url";
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 import { ZodError, type z } from "zod";
 import { type JsonValue, JsonValueSchema } from "@@/core/utils/json-value.ts";
 import type { StoryRepository } from "@@/core/domains/database/repositories/story-repository.ts";

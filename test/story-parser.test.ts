@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { getLargestVersion } from "@@/core/domains/instagram/story-parser.ts";
 import type { StoryVersion } from "@@/core/domains/instagram/instagram-types.ts";
 

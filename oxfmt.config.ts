@@ -1,6 +1,7 @@
-import { defineConfig } from "oxfmt";
+import type { OxfmtConfig } from "vite-plus/fmt";
 
-export default defineConfig({
+// Vite+ reads this object from the `fmt` field of vite.config.ts.
+export default {
   ignorePatterns: [
     ".agents/",
     ".claude/",
@@ -12,4 +13,4 @@ export default defineConfig({
     "app/routeTree.gen.ts",
     "app/shadcn/**",
   ],
-});
+} satisfies OxfmtConfig;

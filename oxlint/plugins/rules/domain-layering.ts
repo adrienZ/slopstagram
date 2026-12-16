@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { RuleTester } from "oxlint/plugins-dev";
+import type { RuleTester } from "vite-plus/lint/plugins-dev";
 
 type Rule = Parameters<RuleTester["run"]>[1];
 

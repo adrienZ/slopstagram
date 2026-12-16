@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 import { loadMentionGraph, type MentionGraphPageData } from "../app/loaders/mention-graph.ts";
 import { shareTestRuntime } from "./setup/test-runtime.ts";
 import {

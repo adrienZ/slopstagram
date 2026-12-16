@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { assert, expect, test } from "vitest";
+import { assert, expect, test } from "vite-plus/test";
 import { processMusicArtwork, processMusicMedia } from "@@/core/domains/music/music-media.ts";
 import { startMediaServer, wavAudio } from "./media-server.ts";
 import { createTestRuntime } from "./setup/test-runtime.ts";

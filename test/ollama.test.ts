@@ -1,5 +1,5 @@
 import { http, HttpResponse } from "msw";
-import { test, vi, expect } from "vitest";
+import { test, vi, expect } from "vite-plus/test";
 import { getOllamaClient } from "@@/core/domains/vision/ollama.ts";
 import { createMockServer } from "./setup/mock-server.ts";
 

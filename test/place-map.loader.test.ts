@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 import { loadPlaceMap } from "../app/loaders/place-map.ts";
 import { shareTestRuntime } from "./setup/test-runtime.ts";
 import { mapAccounts, seedMapDatabase, sharedPlace, soloPlace } from "./ui/seeded-pages.ts";

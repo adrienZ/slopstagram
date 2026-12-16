@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { beforeAll, expect, test } from "vitest";
+import { beforeAll, expect, test } from "vite-plus/test";
 import { screen, within } from "@testing-library/react";
 import { Route } from "../../app/routes/users/$username.tsx";
 import type { AccountTimelinePageData } from "../../app/loaders/account-timeline.ts";

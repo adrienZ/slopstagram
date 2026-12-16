@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
 import { z } from "zod";
 import type { JsonValue } from "@@/core/utils/json-value.ts";
 import { handleMcpRequest } from "../app/routes/api/mcp.ts";

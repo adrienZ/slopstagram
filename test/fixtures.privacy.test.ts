@@ -1,7 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, URL } from "node:url";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { createRedactor, findUnsafeFixtureValues } from "../scripts/fixtures-capture.ts";
 import { JsonValueSchema } from "@@/core/utils/json-value.ts";
 import type { JsonValue } from "@@/core/utils/json-value.ts";

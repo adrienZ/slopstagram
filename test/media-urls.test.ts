@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 import { loadAccountTimeline } from "../app/loaders/account-timeline.ts";
 import { getRouter } from "../app/router.tsx";
 import { loadSidebarUsers } from "../app/loaders/sidebar-users.ts";

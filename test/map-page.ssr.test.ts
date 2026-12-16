@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 import { within } from "@testing-library/dom";
 import { JSDOM } from "jsdom";
 import { Route } from "../app/routes/map.tsx";

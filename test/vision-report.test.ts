@@ -1,5 +1,5 @@
 import { Buffer } from "node:buffer";
-import { describe, vi, expect, it } from "vitest";
+import { describe, vi, expect, it } from "vite-plus/test";
 import { z } from "zod";
 import { resolveVisionForReport } from "@@/core/domains/vision/vision-report.ts";
 import { createVisionReport, previewSource } from "./mock-helpers.ts";
