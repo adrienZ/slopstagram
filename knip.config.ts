@@ -21,6 +21,9 @@ const config: KnipConfig = {
     "*.config.ts",
   ],
   ignoreDependencies: [
+    // Loaded by Vite through the `devtools` option of vite.config.ts. Knip only saw them as peers of `vite`.
+    "@vitejs/devtools",
+    "@vitejs/devtools-vite",
     // Used by agents.
     "@playwright/cli",
     // Launched by the DevTools dock in devtools/launchers.ts.
