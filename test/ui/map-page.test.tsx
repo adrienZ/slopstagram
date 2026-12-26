@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { expect, test, vi } from "vitest";
+import { expect, test, vi } from "vite-plus/test";
 import { screen, within } from "@testing-library/react";
 import { Route } from "../../app/routes/map.tsx";
 import { loadPlaceMap } from "../../app/loaders/place-map.ts";

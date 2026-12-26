@@ -1,4 +1,4 @@
-import { onTestFinished } from "vitest";
+import { onTestFinished } from "vite-plus/test";
 
 // Installs what an environment lacks (jsdom has no layout, `matchMedia` or media playback).
 // It stays installed for the whole run.

@@ -1,4 +1,4 @@
-import { assert, expect, test } from "vitest";
+import { assert, expect, test } from "vite-plus/test";
 import type { StoryItem } from "@@/core/domains/instagram/instagram-types.ts";
 import type { DrizzleDatabase } from "@@/core/domains/database/client.ts";
 import { InstagramUserRepository } from "@@/core/domains/database/repositories/instagram-user-repository.ts";

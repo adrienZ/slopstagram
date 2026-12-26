@@ -1,5 +1,5 @@
 import { http, HttpResponse } from "msw";
-import { expect, onTestFinished, test, vi } from "vitest";
+import { expect, onTestFinished, test, vi } from "vite-plus/test";
 import { z } from "zod";
 import type { JsonValue } from "@@/core/utils/json-value.ts";
 import { createInstagramClient } from "@@/core/domains/instagram/story-client.ts";

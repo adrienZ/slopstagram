@@ -1,4 +1,4 @@
-import { beforeAll, expect, test } from "vitest";
+import { beforeAll, expect, test } from "vite-plus/test";
 import { screen, within } from "@testing-library/react";
 import { Route as ReportRoute } from "../../app/routes/report.tsx";
 import { Route as TimelineRoute } from "../../app/routes/users/$username.tsx";
@@ -85,5 +85,5 @@ test("the details give the date and time the story was published", async () => {
   await reportRenderer.mountRoute(`/report?story=${mediaPk}`);
   const dialog = within(await screen.findByRole("dialog"));
   const row = dialog.getByRole("rowheader", { name: "Date" }).closest("tr");
-  expect(row).toHaveTextContent(/\d{4} à \d{2}:\d{2}/u);
+  expect(row?.textContent).toMatch(/\d{4} à \d{2}:\d{2}/u);
 });

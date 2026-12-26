@@ -1,4 +1,4 @@
-import { assert, test, expect, type TestContext } from "vitest";
+import { assert, test, expect, type TestContext } from "vite-plus/test";
 import { readFeedUserSummaries } from "@@/core/domains/story-feed/feed-user-summary.ts";
 import { userSummaries } from "@@/core/domains/database/entities/user-summary.ts";
 import {

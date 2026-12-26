@@ -1,4 +1,4 @@
-import { test, expect } from "vitest";
+import { test, expect } from "vite-plus/test";
 import type { StoryOutputUser } from "@@/core/domains/fetch-run/report-types.ts";
 import { createStoryCards, type StoryCardSources } from "../app/utils/story-cards.ts";
 

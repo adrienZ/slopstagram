@@ -1,5 +1,5 @@
 import { evalite } from "evalite";
-import { afterAll } from "vitest";
+import { afterAll } from "vite-plus/test";
 import { createAssistantJudge } from "./assistant-judge.ts";
 import {
   createAssistantChecks,

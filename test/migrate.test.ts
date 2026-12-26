@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
 import { fileURLToPath, URL } from "node:url";
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 import { migrateDatabase } from "@@/core/domains/database/migrate.ts";
 import { createTestDatabase } from "./test-database.ts";
 

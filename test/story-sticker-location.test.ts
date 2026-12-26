@@ -1,4 +1,4 @@
-import { assert, test, expect } from "vitest";
+import { assert, test, expect } from "vite-plus/test";
 import { createDrizzle } from "@@/core/domains/database/client.ts";
 import { migrateDatabase } from "@@/core/domains/database/migrate.ts";
 import { StoryRepository } from "@@/core/domains/database/repositories/story-repository.ts";

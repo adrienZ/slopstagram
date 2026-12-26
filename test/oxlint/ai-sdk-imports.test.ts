@@ -1,5 +1,5 @@
-import { describe, it } from "vitest";
-import { RuleTester } from "oxlint/plugins-dev";
+import { describe, it } from "vite-plus/test";
+import { RuleTester } from "vite-plus/lint/plugins-dev";
 import aiSdkImports from "../../oxlint/plugins/rules/ai-sdk-imports.ts";
 
 // The tester registers its cases through vitest's suite functions.

@@ -1,4 +1,4 @@
-import type { TestContext } from "vitest";
+import type { TestContext } from "vite-plus/test";
 import { createDrizzle } from "@@/core/domains/database/client.ts";
 import { migrateDatabase } from "@@/core/domains/database/migrate.ts";
 import type { StoryItem } from "@@/core/domains/instagram/instagram-types.ts";

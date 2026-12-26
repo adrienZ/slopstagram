@@ -1,4 +1,4 @@
-import { afterEach, assert, beforeEach, test, expect, vi } from "vitest";
+import { afterEach, assert, beforeEach, test, expect, vi } from "vite-plus/test";
 import {
   startWarmCacheQueue,
   WARM_CACHE_QUEUE_NAME,

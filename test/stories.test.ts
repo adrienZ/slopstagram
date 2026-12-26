@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { getMediaCacheKey } from "@@/core/domains/media-store/cache-storage.ts";
 import { fetchStories } from "@@/core/domains/fetch-run/stories.ts";
 import {

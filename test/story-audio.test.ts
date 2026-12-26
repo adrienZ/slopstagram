@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer";
 import { createFileCacheStorage } from "@@/core/domains/media-store/cache-storage.ts";
 import { startMediaServer, wavAudio } from "./media-server.ts";
-import { assert, test, expect } from "vitest";
+import { assert, test, expect } from "vite-plus/test";
 import { createDrizzle } from "@@/core/domains/database/client.ts";
 import { migrateDatabase } from "@@/core/domains/database/migrate.ts";
 import { StoryRepository } from "@@/core/domains/database/repositories/story-repository.ts";

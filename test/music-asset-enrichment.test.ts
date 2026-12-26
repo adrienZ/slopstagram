@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { createFileCacheStorage } from "@@/core/domains/media-store/cache-storage.ts";
 import path from "node:path";
 import { tmpdir } from "node:os";
-import { assert, test, expect } from "vitest";
+import { assert, test, expect } from "vite-plus/test";
 import sharp from "sharp";
 import { createDrizzle } from "@@/core/domains/database/client.ts";
 import { migrateDatabase } from "@@/core/domains/database/migrate.ts";

@@ -1,4 +1,4 @@
-import { expect, test, type TestContext } from "vitest";
+import { expect, test, type TestContext } from "vite-plus/test";
 import { searchAccounts } from "@@/core/domains/accounts/accounts.ts";
 import { editRecordedUsers, readRecordedPayloads, seedRecordedStories } from "./setup/seed.ts";
 import { createTestRuntime } from "./setup/test-runtime.ts";

@@ -1,5 +1,5 @@
 import { Buffer } from "node:buffer";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { recognizeAppleCaption } from "@@/core/domains/vision/apple-ocr.ts";
 import { createTestRuntime } from "./setup/test-runtime.ts";
 

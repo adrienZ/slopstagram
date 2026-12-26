@@ -1,5 +1,5 @@
 import process from "node:process";
-import { assert, describe, vi, expect, it } from "vitest";
+import { assert, describe, vi, expect, it } from "vite-plus/test";
 import { setTimeout as delay } from "node:timers/promises";
 import { z } from "zod";
 import {

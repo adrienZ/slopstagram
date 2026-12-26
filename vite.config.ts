@@ -1,11 +1,15 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vite-plus";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { devtoolsLaunchers } from "./devtools/launchers.ts";
+import oxfmtConfig from "./oxfmt.config.ts";
+import oxlintConfig from "./oxlint.config.ts";
 
 export default defineConfig({
+  fmt: oxfmtConfig,
+  lint: oxlintConfig,
   devtools: { apply: "serve" },
   resolve: {
     tsconfigPaths: true,

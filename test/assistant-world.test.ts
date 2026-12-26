@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 import { handleChatRequest } from "../app/routes/api/chat.ts";
 import { seedAssistantWorld, worldAccounts } from "../evals/assistant-world.ts";
 import { chatRequest, readChunks, userMessage } from "./setup/chat-stream.ts";

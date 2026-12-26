@@ -1,7 +1,7 @@
 /* oxlint-disable max-classes-per-file -- Each browser API jsdom lacks gets its own small stand-in. */
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
-import { afterEach, beforeEach, vi } from "vitest";
+import { afterEach, beforeEach, vi } from "vite-plus/test";
 import cssEscape from "css.escape";
 import "../../app/i18n/index.ts";
 import { setTheme } from "../../app/components/theme.ts";

@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 import { InstagramUserRepository } from "@@/core/domains/database/repositories/instagram-user-repository.ts";
 import { StoryRepository } from "@@/core/domains/database/repositories/story-repository.ts";
 import { listTaggedPlaces } from "@@/core/domains/places/tagged-places.ts";

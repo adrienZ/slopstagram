@@ -1,5 +1,5 @@
-import { test, expect } from "vitest";
-import { createServer } from "vite";
+import { test, expect } from "vite-plus/test";
+import { createServer } from "vite-plus";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";

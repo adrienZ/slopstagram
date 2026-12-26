@@ -1,4 +1,4 @@
-import { beforeAll, expect, test } from "vitest";
+import { beforeAll, expect, test } from "vite-plus/test";
 import { screen, within, waitFor } from "@testing-library/react";
 import { Route } from "../../app/routes/report.tsx";
 import {

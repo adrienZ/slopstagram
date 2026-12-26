@@ -1,4 +1,4 @@
-import { defineConfig } from "oxlint";
+import type { OxlintConfig } from "vite-plus/lint";
 import ultracite from "ultracite/oxlint/core";
 import antiSlop from "ultracite/oxlint/anti-slop";
 import drizzle from "ultracite/oxlint/drizzle";
@@ -121,7 +121,7 @@ function restrictImports(
 }
 
 // Oxlint applies the overrides of an extended config after the root ones, so these follow the vitest preset in `extends`.
-const testConventions = defineConfig({
+const testConventions = {
   overrides: [
     {
       files: ["test/**"],
@@ -140,13 +140,13 @@ const testConventions = defineConfig({
       },
     },
   ],
-});
+} satisfies OxlintConfig;
 
-const restrictedReactImports = defineConfig({
+const restrictedReactImports = {
   rules: { "no-restricted-imports": restrictImports() },
-});
+} satisfies OxlintConfig;
 
-const ultraciteSoftenerConfig = defineConfig({
+const ultraciteSoftenerConfig = {
   rules: {
     "import/consistent-type-specifier-style": ["error", "prefer-top-level-if-only-type-imports"],
     "typescript/array-type": ["error", { default: "generic" }],
@@ -159,9 +159,10 @@ const ultraciteSoftenerConfig = defineConfig({
     "require-await": "off",
     "typescript/require-await": "error",
   },
-});
+} satisfies OxlintConfig;
 
-export default defineConfig({
+// Vite+ reads this object from the `lint` field of vite.config.ts.
+export default {
   extends: [
     ultracite,
     antiSlop,
@@ -300,4 +301,4 @@ export default defineConfig({
       },
     },
   ],
-});
+} satisfies OxlintConfig;

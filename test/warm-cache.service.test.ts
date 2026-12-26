@@ -1,6 +1,6 @@
 import { EventEmitter } from "node:events";
 import process from "node:process";
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 import { startWarmCacheService } from "@@/core/domains/fetch-run/warm-cache-service.ts";
 import type { FetchRunQueue } from "@@/core/domains/runtime/fetch-boundaries.ts";
 import { createTestRuntime } from "./setup/test-runtime.ts";

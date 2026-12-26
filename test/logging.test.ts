@@ -1,5 +1,5 @@
 import process from "node:process";
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 import { LogLevels, type LogObject } from "consola";
 import { createLogger } from "@@/core/utils/logging.ts";
 

@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 import { loadSidebarUsers } from "../app/loaders/sidebar-users.ts";
 import { createTestRuntime } from "./setup/test-runtime.ts";
 import { saveSummaryUsers } from "./test-database.ts";

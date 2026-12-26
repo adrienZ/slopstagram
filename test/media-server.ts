@@ -1,7 +1,7 @@
 import { createServer, type RequestListener } from "node:http";
 import { once } from "node:events";
 import { z } from "zod";
-import type { TestContext } from "vitest";
+import type { TestContext } from "vite-plus/test";
 import { Buffer } from "node:buffer";
 
 export function wavAudio(seconds = 1) {

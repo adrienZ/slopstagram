@@ -1,4 +1,4 @@
-import { assert, expect, test, vi } from "vitest";
+import { assert, expect, test, vi } from "vite-plus/test";
 import { readCachedImage } from "@@/core/domains/media-store/image-cache.ts";
 import { AppleOcrUnavailableError } from "@@/core/domains/vision/apple-ocr.ts";
 import { createStoryFeed } from "@@/core/domains/story-feed/story-feed.ts";

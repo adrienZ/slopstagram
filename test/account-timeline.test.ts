@@ -1,5 +1,5 @@
 import { HTTPError } from "nitro/h3";
-import { test, expect, type TestContext } from "vitest";
+import { test, expect, type TestContext } from "vite-plus/test";
 import { loadAccountTimeline } from "../app/loaders/account-timeline.ts";
 import { saveCurrentVision } from "./mock-helpers.ts";
 import { createTestRuntime } from "./setup/test-runtime.ts";

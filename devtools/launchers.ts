@@ -1,6 +1,6 @@
 /// <reference types="@vitejs/devtools-kit" />
 import process from "node:process";
-import type { Plugin } from "vite";
+import type { Plugin } from "vite-plus";
 
 // Each tool runs in a DevTools terminal started with the dev server and is shown in an iframe dock.
 const DASHBOARD_PORT = 8080;

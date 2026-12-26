@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 import { createWorld, now } from "./setup/report-world.ts";
 import { fixDate } from "./mock-helpers.ts";
 

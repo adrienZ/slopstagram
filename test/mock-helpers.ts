@@ -1,5 +1,5 @@
 import { createConsola } from "consola";
-import { afterEach, beforeEach, vi } from "vitest";
+import { afterEach, beforeEach, vi } from "vite-plus/test";
 import type { Logger } from "@@/core/utils/logging.ts";
 import type {
   StoryItem,
