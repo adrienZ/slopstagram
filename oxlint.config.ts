@@ -9,11 +9,6 @@ import shadcn from "ultracite/oxlint/shadcn";
 import tanstack from "ultracite/oxlint/tanstack";
 import vitest from "ultracite/oxlint/vitest";
 
-// Vite+ reads this object from the `lint` field of vite.config.ts, so it is a plain export.
-function defineConfig<T extends OxlintConfig>(config: T & OxlintConfig): T {
-  return config;
-}
-
 interface RestrictedPath {
   name: string;
   message: string;
@@ -126,7 +121,7 @@ function restrictImports(
 }
 
 // Oxlint applies the overrides of an extended config after the root ones, so these follow the vitest preset in `extends`.
-const testConventions = defineConfig({
+const testConventions = {
   overrides: [
     {
       files: ["test/**"],
@@ -145,13 +140,13 @@ const testConventions = defineConfig({
       },
     },
   ],
-});
+} satisfies OxlintConfig;
 
-const restrictedReactImports = defineConfig({
+const restrictedReactImports = {
   rules: { "no-restricted-imports": restrictImports() },
-});
+} satisfies OxlintConfig;
 
-const ultraciteSoftenerConfig = defineConfig({
+const ultraciteSoftenerConfig = {
   rules: {
     "import/consistent-type-specifier-style": ["error", "prefer-top-level-if-only-type-imports"],
     "typescript/array-type": ["error", { default: "generic" }],
@@ -164,9 +159,10 @@ const ultraciteSoftenerConfig = defineConfig({
     "require-await": "off",
     "typescript/require-await": "error",
   },
-});
+} satisfies OxlintConfig;
 
-export default defineConfig({
+// Vite+ reads this object from the `lint` field of vite.config.ts.
+export default {
   extends: [
     ultracite,
     antiSlop,
@@ -305,4 +301,4 @@ export default defineConfig({
       },
     },
   ],
-});
+} satisfies OxlintConfig;
