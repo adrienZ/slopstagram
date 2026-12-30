@@ -106,7 +106,7 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "ultracite": "^8.3.0",
-    "vite-plus": "1.11.0"
+    "vite-plus": "1.12.0"
   },
   "optionalDependencies": {
     "mac-ocr": "^1.2.1"
