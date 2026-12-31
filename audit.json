@@ -7,22 +7,6 @@
       "isDirect": false,
       "via": [
         {
-          "source": 1116758,
-          "name": "@fastify/static",
-          "dependency": "@fastify/static",
-          "title": "@fastify/static vulnerable to path traversal in directory listing",
-          "url": "https://github.com/advisories/GHSA-pr96-94w5-mx2h",
-          "severity": "moderate",
-          "cwe": [
-            "CWE-22"
-          ],
-          "cvss": {
-            "score": 5.3,
-            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
-          },
-          "range": ">=8.0.0 <=9.1.0"
-        },
-        {
           "source": 1116759,
           "name": "@fastify/static",
           "dependency": "@fastify/static",
@@ -70,12 +54,28 @@
           },
           "range": "<=10.1.0"
         },
+        {
+          "source": 1252966,
+          "name": "@fastify/static",
+          "dependency": "@fastify/static",
+          "title": "@fastify/static vulnerable to path traversal in directory listing",
+          "url": "https://github.com/advisories/GHSA-pr96-94w5-mx2h",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-22"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          },
+          "range": ">=8.0.0 <=9.1.0"
+        },
         "glob"
       ],
       "effects": [
         "evalite"
       ],
-      "range": "<=10.1.1",
+      "range": "<=11.0.0",
       "nodes": [
         "node_modules/@fastify/static"
       ],
@@ -84,6 +84,35 @@
         "version": "0.10.1",
         "isSemVerMajor": true
       }
+    },
+    "@isaacs/nonrecursive-glob-match": {
+      "name": "@isaacs/nonrecursive-glob-match",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1255222,
+          "name": "@isaacs/nonrecursive-glob-match",
+          "dependency": "@isaacs/nonrecursive-glob-match",
+          "title": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+          "url": "https://github.com/advisories/GHSA-69rp-mmxg-f33g",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=1.0.1 <=1.1.10"
+        }
+      ],
+      "effects": [],
+      "range": "1.0.1 - 1.1.10",
+      "nodes": [
+        "node_modules/@isaacs/nonrecursive-glob-match"
+      ],
+      "fixAvailable": true
     },
     "evalite": {
       "name": "evalite",
@@ -161,28 +190,43 @@
           "range": ">=9.0.0 <13.0.7"
         },
         {
-          "source": 1251594,
+          "source": 1255212,
           "name": "glob",
           "dependency": "glob",
-          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
-          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "title": "Glob: includeChildMatches:false ignore pattern built from unescaped directory name leaks children and suppresses siblings",
+          "url": "https://github.com/advisories/GHSA-ph72-6qx5-m2gq",
           "severity": "moderate",
           "cwe": [
-            "CWE-20",
-            "CWE-693"
+            "CWE-707"
           ],
           "cvss": {
             "score": 0,
             "vectorString": null
           },
-          "range": "<=14.0.5"
+          "range": ">=10.4.0 <=15.0.4"
+        },
+        {
+          "source": 1255221,
+          "name": "glob",
+          "dependency": "glob",
+          "title": "Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPatterns() for Literal Path Prefixes",
+          "url": "https://github.com/advisories/GHSA-w4g8-mp59-hhc3",
+          "severity": "low",
+          "cwe": [
+            "CWE-863"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          },
+          "range": ">=9.2.0 <15.0.14"
         },
         "minimatch"
       ],
       "effects": [
         "@fastify/static"
       ],
-      "range": "<=14.0.5",
+      "range": "9.0.0 - 15.0.13",
       "nodes": [
         "node_modules/glob"
       ],
@@ -191,6 +235,36 @@
         "version": "0.10.1",
         "isSemVerMajor": true
       }
+    },
+    "js-yaml": {
+      "name": "js-yaml",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1255210,
+          "name": "js-yaml",
+          "dependency": "js-yaml",
+          "title": "js-yaml: Uncontrolled Resource Consumption",
+          "url": "https://github.com/advisories/GHSA-2xrw-5p2q-h55j",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=4.0.0 <4.3.3"
+        }
+      ],
+      "effects": [],
+      "range": "4.0.0 - 4.3.2",
+      "nodes": [
+        "node_modules/js-yaml"
+      ],
+      "fixAvailable": true
     },
     "minimatch": {
       "name": "minimatch",
@@ -228,13 +302,95 @@
             "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
           },
           "range": ">=7.4.0 <=11.0.7"
+        },
+        {
+          "source": 1255162,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+          "url": "https://github.com/advisories/GHSA-p9q2-3w37-w9wr",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=11.0.0 <11.0.25"
+        },
+        {
+          "source": 1255206,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: Cache poisoning via `optionsKey()`: `JSON.stringify` maps `null`, `NaN`, and `±Infinity` to the same key for `maxGlobstarRecursion` and `braceExpandMax`",
+          "url": "https://github.com/advisories/GHSA-49wm-jrhm-7jr8",
+          "severity": "low",
+          "cwe": [
+            "CWE-1289"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          },
+          "range": ">=11.0.3 <=11.0.11"
+        },
+        {
+          "source": 1255207,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: Cache poisoning through `defaults()`: `optionsKey()`'s JSON key omits inherited options that `copyOptions()` passes to the matcher",
+          "url": "https://github.com/advisories/GHSA-2mvf-44v5-7m6v",
+          "severity": "low",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          },
+          "range": ">=11.0.6 <=11.0.10"
+        },
+        {
+          "source": 1255223,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+          "url": "https://github.com/advisories/GHSA-69rp-mmxg-f33g",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=11.0.0 <=11.0.22"
+        },
+        {
+          "source": 1255234,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch cache weight ignores optimizationLevel:2 row expansion, retaining about 50 MB per 144-byte pattern and exhausting the Node.js heap",
+          "url": "https://github.com/advisories/GHSA-x3pc-7mcg-p4r2",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=11.0.8 <11.0.14"
         }
       ],
       "effects": [
         "glob"
       ],
-      "range": "7.0.0 - 11.0.7",
+      "range": "7.0.0 - 11.0.24",
       "nodes": [
+        "node_modules/@ts-morph/common/node_modules/minimatch",
         "node_modules/minimatch"
       ],
       "fixAvailable": {
@@ -242,24 +398,289 @@
         "version": "0.10.1",
         "isSemVerMajor": true
       }
+    },
+    "skills": {
+      "name": "skills",
+      "severity": "low",
+      "isDirect": true,
+      "via": [
+        "tar"
+      ],
+      "effects": [],
+      "range": "1.5.21 - 1.10.1",
+      "nodes": [
+        "node_modules/skills"
+      ],
+      "fixAvailable": {
+        "name": "skills",
+        "version": "1.13.1",
+        "isSemVerMajor": false
+      }
+    },
+    "tar": {
+      "name": "tar",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1255028,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: A header with a checksum of 8 digits fails, so the parser reads the body of the entry as headers and shows entries that other tar programs do not show",
+          "url": "https://github.com/advisories/GHSA-2h56-6pjq-xv8m",
+          "severity": "low",
+          "cwe": [
+            "CWE-436"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=8.1.5"
+        },
+        {
+          "source": 1255089,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar creates a symlink pointing outside the extraction directory on Linux and macOS",
+          "url": "https://github.com/advisories/GHSA-4fq2-59rh-c7cw",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-22",
+            "CWE-59"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=8.0.0 <=8.1.8"
+        },
+        {
+          "source": 1255163,
+          "name": "tar",
+          "dependency": "tar",
+          "title": "node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish() via Post-Strip winchars.decode()",
+          "url": "https://github.com/advisories/GHSA-q375-c72j-q2hj",
+          "severity": "low",
+          "cwe": [
+            "CWE-180"
+          ],
+          "cvss": {
+            "score": 2.5,
+            "vectorString": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N"
+          },
+          "range": "<=8.2.0"
+        }
+      ],
+      "effects": [
+        "skills"
+      ],
+      "range": "<=8.2.0",
+      "nodes": [
+        "node_modules/tar"
+      ],
+      "fixAvailable": {
+        "name": "skills",
+        "version": "1.13.1",
+        "isSemVerMajor": false
+      }
+    },
+    "vite-plus": {
+      "name": "vite-plus",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        {
+          "source": 1255086,
+          "name": "vite-plus",
+          "dependency": "vite-plus",
+          "title": "Vite+: Untrusted repository code execution —  `detectPackageMetadata()` unconditionally requires a repository-controlled `.pnp.cjs`",
+          "url": "https://github.com/advisories/GHSA-w3fr-4c3g-xhw3",
+          "severity": "high",
+          "cwe": [
+            "CWE-829"
+          ],
+          "cvss": {
+            "score": 7.8,
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+          },
+          "range": ">=0.2.2 <=1.11.0"
+        },
+        {
+          "source": 1255087,
+          "name": "vite-plus",
+          "dependency": "vite-plus",
+          "title": "Vite+: Code execution via unverified user-selected package manager download from a repository-named registry",
+          "url": "https://github.com/advisories/GHSA-9hp4-wvx6-pwcw",
+          "severity": "high",
+          "cwe": [
+            "CWE-494",
+            "CWE-829"
+          ],
+          "cvss": {
+            "score": 7.8,
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+          },
+          "range": ">=1.2.0 <=1.11.0"
+        },
+        {
+          "source": 1255088,
+          "name": "vite-plus",
+          "dependency": "vite-plus",
+          "title": "Vite+: Repository-controlled vite-plus package executes during shell completion",
+          "url": "https://github.com/advisories/GHSA-h9gv-f842-2hfx",
+          "severity": "high",
+          "cwe": [
+            "CWE-829"
+          ],
+          "cvss": {
+            "score": 7.8,
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+          },
+          "range": ">=0.1.15 <=1.11.0"
+        },
+        {
+          "source": 1255124,
+          "name": "vite-plus",
+          "dependency": "vite-plus",
+          "title": "Vite+: Repository .npmrc can plant a shared pnpm binary that the global shim and other projects later execute",
+          "url": "https://github.com/advisories/GHSA-ff83-cvp9-h5h3",
+          "severity": "high",
+          "cwe": [
+            "CWE-345",
+            "CWE-494",
+            "CWE-829"
+          ],
+          "cvss": {
+            "score": 7.8,
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+          },
+          "range": ">=0.1.0 <=1.11.0"
+        },
+        {
+          "source": 1255125,
+          "name": "vite-plus",
+          "dependency": "vite-plus",
+          "title": "Vite+: Code execution via project registry settings forwarded by npm",
+          "url": "https://github.com/advisories/GHSA-wjh6-3hx9-jchm",
+          "severity": "high",
+          "cwe": [
+            "CWE-829"
+          ],
+          "cvss": {
+            "score": 7,
+            "vectorString": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H"
+          },
+          "range": ">=0.1.0 <=1.11.1"
+        }
+      ],
+      "effects": [],
+      "range": "0.1.0 - 1.11.1",
+      "nodes": [
+        "node_modules/vite-plus"
+      ],
+      "fixAvailable": {
+        "name": "vite-plus",
+        "version": "1.12.0",
+        "isSemVerMajor": false
+      }
+    },
+    "ws": {
+      "name": "ws",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1255200,
+          "name": "ws",
+          "dependency": "ws",
+          "title": "ws: Memory exhaustion DoS via retained backing buffers",
+          "url": "https://github.com/advisories/GHSA-rx28-c24h-x234",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=8.0.0 <8.23.2"
+        },
+        {
+          "source": 1255213,
+          "name": "ws",
+          "dependency": "ws",
+          "title": "ws: DoS via uncaught TypeError when parsing WebSocket frames",
+          "url": "https://github.com/advisories/GHSA-w7p6-25gg-jppr",
+          "severity": "high",
+          "cwe": [
+            "CWE-476"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=8.0.0 <8.23.2"
+        },
+        {
+          "source": 1255226,
+          "name": "ws",
+          "dependency": "ws",
+          "title": "ws: DoS via unaborted decompression after payload limit exceeded",
+          "url": "https://github.com/advisories/GHSA-8862-65x6-997w",
+          "severity": "high",
+          "cwe": [
+            "CWE-409"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=8.0.0 <8.23.4"
+        },
+        {
+          "source": 1255230,
+          "name": "ws",
+          "dependency": "ws",
+          "title": "ws: DoS via event loop blocking when parsing WebSocket frames",
+          "url": "https://github.com/advisories/GHSA-25qv-j4h4-x525",
+          "severity": "high",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=8.0.0 <8.23.4"
+        }
+      ],
+      "effects": [],
+      "range": "8.0.0 - 8.23.3",
+      "nodes": [
+        "node_modules/ws"
+      ],
+      "fixAvailable": true
     }
   },
   "metadata": {
     "vulnerabilities": {
       "info": 0,
-      "low": 0,
-      "moderate": 4,
-      "high": 1,
+      "low": 1,
+      "moderate": 6,
+      "high": 4,
       "critical": 0,
-      "total": 5
+      "total": 11
     },
     "dependencies": {
-      "prod": 720,
-      "dev": 472,
-      "optional": 285,
-      "peer": 0,
+      "prod": 678,
+      "dev": 624,
+      "optional": 317,
+      "peer": 19,
       "peerOptional": 0,
-      "total": 1304
+      "total": 1362
     }
   }
 }

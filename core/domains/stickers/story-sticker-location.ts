@@ -266,6 +266,10 @@ function extractSourceSticker(
     return getMusicStickers(value);
   } else if (source === "story_hashtags") {
     label = getHashtagStickerLabel(value);
+  } else if (source === "text_post_share_to_ig_story_stickers") {
+    label = getNestedString(getNestedRecord(value, "text_post_share_to_ig_story_sticker"), [
+      "attribution_url",
+    ]);
   } else {
     label = getLinkStickerLabel(value);
   }
