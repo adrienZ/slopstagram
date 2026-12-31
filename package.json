@@ -116,7 +116,7 @@
       "ai": "$ai",
       "better-sqlite3": "$better-sqlite3"
     },
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
     "vitest": "5.1.2"
   },
   "lint-staged": {
