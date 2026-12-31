@@ -21,6 +21,7 @@ import {
   reelsResponse,
 } from "./mock-helpers.ts";
 import type { StoryItem } from "@@/core/domains/instagram/instagram-types.ts";
+import type { JsonObject } from "@@/core/utils/json-value.ts";
 
 function readStoredStory(repository: StoryRepository, mediaPk = "m1") {
   const stored = repository.findByMediaPk(mediaPk);
@@ -561,4 +562,52 @@ test("legacy provenance survives partial observations until one complete observa
   ]);
   await repository.save(complete);
   expect(repository.findByMediaPk("legacy")).toStrictEqual(complete);
+});
+
+function threadsShare(attribution: JsonObject): StoryItem {
+  return {
+    pk: "m1",
+    text_post_share_to_ig_story_stickers: [
+      {
+        x: 0.5,
+        y: 0.5,
+        width: 0.8,
+        height: 1,
+        rotation: 0,
+        text_post_share_to_ig_story_sticker: attribution,
+        id: "threads-share",
+      },
+    ],
+  };
+}
+
+test("a shared Threads post is saved as a link and survives a malformed update", async (context) => {
+  const database = createDrizzle(":memory:");
+  migrateDatabase(database);
+  context.onTestFinished(() => {
+    database.$client.close();
+  });
+  const logger = createCapturingLogger();
+  const repository = new StoryRepository(database, logger);
+  const url = "https://www.threads.com/@someone/post/abc123?xmt=token";
+
+  await repository.save(threadsShare({ attribution_url: url }));
+  const saved = readStoredStory(new StoryRepository(database));
+  expect(saved.annotations.stickers).toMatchObject([
+    {
+      kind: "link",
+      label: url,
+      providerOccurrenceId: "threads-share",
+      source: "text_post_share_to_ig_story_stickers",
+    },
+  ]);
+  expect(logger.messages).toStrictEqual([]);
+
+  await repository.save(threadsShare({}));
+  expect(readStoredStory(new StoryRepository(database)).annotations).toStrictEqual(
+    saved.annotations,
+  );
+  expect(logger.messages).toStrictEqual([
+    expect.stringContaining("source=text_post_share_to_ig_story_stickers"),
+  ]);
 });
