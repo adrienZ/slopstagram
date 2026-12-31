@@ -100,13 +100,13 @@
     "lint-staged": "^17.6.0",
     "msw": "^3.0.7",
     "nitro": "^3.0.261103-rc",
-    "skills": "1.10.1",
+    "skills": "1.13.1",
     "tailwindcss": "^4.3.5",
     "tsrs": "7.1.0-beta.tsrs9",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "ultracite": "^8.3.0",
-    "vite-plus": "1.11.0"
+    "ultracite": "8.3.2",
+    "vite-plus": "1.12.0"
   },
   "optionalDependencies": {
     "mac-ocr": "^1.2.1"
@@ -116,10 +116,7 @@
       "ai": "$ai",
       "better-sqlite3": "$better-sqlite3"
     },
-    "skills": {
-      "tar": "^8.1.5"
-    },
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
     "vitest": "5.1.2"
   },
   "lint-staged": {
